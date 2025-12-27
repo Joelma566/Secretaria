@@ -1,0 +1,122 @@
+nummer,beschreibung,preis
+1,Eingehende Untersuchung,28
+2,Ganzkörper-Krankenexamen,52
+2a,Homöopathische Erstanamnese,96
+2b,Homöopathische Repertorisation,48
+3,Kurze Auskunft / Wiederholungsrezept,12
+4,Beratung mind. 15 Min,28
+5,Kurze Beratung + kleine Untersuchung,24
+6,Zuschlag außerhalb Sprechzeit,20
+7,Zuschlag Nacht,24
+8,Zuschlag Sonn-/Feiertag,24
+10.1,Wegegeld kurz,10
+10.2,Wegegeld lang,14
+12.14,Laborchemie,14
+12.15,Photometrie / Kristallographie,14
+13.1,Apparative Diagnostik,20
+14.1,Augenvorderabschnitt,20
+14.2,Augenhintergrund,20
+14.3,Grundumsatz,24
+14.4,Atemgas-Analyse,28
+14.5,Lungenfunktion,28
+14.6,EKG erweitert,44
+14.7,EKG einfach,32
+14.8,Gefäßtest,16
+14.9,Kreislauftest,16
+15.1,Diagnostisches Foto,10
+15.2,Foto/Vergrößerung,12
+16.1,Elektro-Neuraldiagnostik,28
+16.2,Segmentdiagnostik,28
+16.3,Bioelektrische Funktionsdiagnose,28
+16.4,Hautwiderstand,12
+17.1,Neurologischer Status,28
+18.1,Magnetbehandlung,20
+18.2,Magnettherapie intensiv,32
+19.1,Psychotherapie 30 Min,40
+19.2,Psychotherapie 50–90 Min,72
+19.3,Psychodiagnostischer Befund,16
+19.4,Psychologisches Gutachten (Seite),14
+19.5,Exploration,28
+19.6,Testdiagnostik,36
+19.7,Sprech-/Stimmtherapie,28
+19.8,Hypnose,60
+20,Therapeutische Sitzung 15–20 Min,28
+21,Injektion i.m./s.c.,16
+22,Injektion i.v.,20
+23,Infusion 30 Min,36
+24,Akupunktur Erstbehandlung,44
+25,Akupunktur Folgebehandlung,36
+26,Manuelle Therapie kurz,36
+27,Manuelle Therapie ausgedehnt,52
+28,Neuraltherapie,28
+29,Neuraltherapie Segment,36
+30,Triggerpunkttherapie,28
+31,Schröpfen,24
+32,Baunscheidtieren,28
+33,Moxibustion,20
+34,Elektrotherapie,20
+35,Ultraschalltherapie,28
+36,Wärmetherapie/Fango,20
+37,Kältetherapie,16
+38,Taping / Verbandanlage,16
+39,Ernährungsberatung 30 Min,36
+40,Mikronährstoffberatung 30 Min,36
+41,Osteopathie craniosacral,60
+42,Osteopathie viszeral,60
+43,Osteopathie parietal / Gelenkregulation,52
+44,Myofasziale Tiefenbehandlung,46
+45,FDM / Schmerzpunktmodell,46
+46,Triggerpunkt-Intensivtherapie,52
+47,CMD / Kiefertherapie osteopathisch,52
+48,Atlas-Therapie (manuell),60
+49,ISG-/Beckenkorrektur,46
+50,Skoliose-spezifische manuelle Therapie,60
+51,Bioresonanz Grundbehandlung,60
+52,Bioresonanz Folgesitzung,46
+53,Frequenztherapie (TENS/Mikrofrequenz),32
+54,Regulationsdiagnostik computergestützt,40
+55,Energetische Wirbelsäulenbehandlung,46
+56,Chakra-/Meridianbalance,40
+56.1,Meridian-Diagnostik,32
+56.2,Meridian-Therapie,40
+56.3,Neurofeedback,60
+56.4,Darm-Flora-Status / Darmsanierungsplan (analog),46
+61,Hochdosis-Vitamin-C-Infusion,60
+62,Komplexinfusion > 30 Min,60
+63,Infusion > 60 Min,75
+64,Ozon-Sauerstoff-Teilbegasung,40
+65,Ozon-Sauerstoff-Großbehandlung (ohne HOT),75
+66,UVB-Blutbestrahlung (analog),85
+67,Neuraltherapie – großflächig,52
+68,Prokain-Baseninfusion,60
+69,Schmerzpunkt-Infusion,52
+70,Spezielle Aufbauinfusion (Mikronährstoffe),60
+71,Phytotherapeutische Komplexbehandlung,40
+72,Mikronährstoff-Therapie intensiv,46
+73,Entgiftungs-/Ausleitungsprogramm,52
+74,Colon-Hydro-Therapie (analog),75
+75,Leberwickel / Entgiftung + Anleitung,32
+76,Schwermetall-Diagnostik (kinesiologisch),35
+77,Schwermetall-Ausleitung (Chelat analog),75
+78,Allergiebehandlung ganzheitlich,40
+79,Komplexes Immunsystem-Coaching,46
+80,Ernährungstherapie 60 Min,75
+81,Coaching Sitzung 30–45 Min,52
+82,Systemisches Coaching 60 Min,75
+83,Traumatherapie (z. B. EMDR analog),75
+84,Atem-Körper-Therapie,40
+85,Stressregulation / HRV-Training,46
+86,Entspannungsverfahren 30–45 Min,32
+87,Mentaltraining 60 Min,60
+88,Hypnose intensiv (90 Min analog),120
+89,Paar-/Beziehungstherapie,92
+90,Familienaufstellung Einzel,75
+91,Laborinterpretation umfangreich (analog),40
+92,Mikrobiom-Diagnostik / Planerstellung,52
+93,Immunanalyse inkl. Maßnahmenplan,60
+94,Umweltmedizinische Beratung,46
+95,Orthomolekulare Therapie intensiv,60
+96,Akupressur / Shiatsu 45–60 Min,52
+97,Thai-Yoga-Therapie 60 Min,60
+98,Klang-/Schwingungstherapie,40
+99,Ganzheitliches Gesundheitscoaching 60–90 Min,92

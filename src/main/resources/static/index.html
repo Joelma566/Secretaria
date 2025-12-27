@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sekrtaria - Patientenkartei</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        textarea { width: 100%; height: 150px; }
+        .controls { margin-top: 10px; }
+        .results { margin-top: 20px; border: 1px solid #ccc; padding: 20px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .copy-btn-green { padding: 8px 15px; background-color: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        .copy-btn-green:hover { background-color: #218838; }
+        #status { color: blue; margin-bottom: 10px; }
+        .section { margin-bottom: 30px; padding: 15px; border: 1px solid #eee; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Medical AI Assistent</h1>
+        
+        <!-- Bereich 1: Patientenkartei -->
+        <div class="section" id="karteiSection">
+            <div class="section-header">
+                <h3>1. Patientenkartei (Notizen)</h3>
+                <button onclick="copyKartei()" class="copy-btn-green">📋 Kartei kopieren</button>
+            </div>
+            <div>
+                <textarea id="patientText" placeholder="Krankheitsverlauf, Diagnosen, Therapien hier eingeben..."></textarea>
+            </div>
+            <div class="controls">
+                <button id="startSpeech">🎙️ Sprache starten</button>
+                <button id="stopSpeech">🛑 Sprache stoppen</button>
+                <button id="processText" style="font-weight: bold; padding: 5px 10px;">🔍 Analysieren</button>
+            </div>
+        </div>
+
+        <div id="status"></div>
+        
+        <div id="results" style="display: none;">
+            <div style="text-align: right; margin-bottom: 10px;">
+                <button onclick="copyEverything()" class="copy-btn-green" style="background-color: #28a745; border: 2px solid #1e7e34;">📋 ALLES KOPIEREN</button>
+            </div>
+
+            <!-- Bereich 2: Diagnose -->
+            <div class="section" id="diagnosisSection">
+                <div class="section-header">
+                    <h3>2. Diagnose (ICD-10)</h3>
+                    <div id="icdControls" style="display: none;">
+                        <button onclick="copyAllICD()" class="copy-btn-green">📋 Diagnosen kopieren</button>
+                    </div>
+                </div>
+                <div id="icdResults"></div>
+            </div>
+
+            <!-- Bereich 3: Therapie -->
+            <div class="section" id="therapySection">
+                <div class="section-header">
+                    <h3>3. Therapie (GebüH)</h3>
+                    <div id="gebuehControls" style="display: none;">
+                        <button onclick="copyAllGebueh()" class="copy-btn-green">📋 Therapie kopieren</button>
+                    </div>
+                </div>
+                <div id="gebuehResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const patientText = document.getElementById('patientText');
+        const startSpeechBtn = document.getElementById('startSpeech');
+        const stopSpeechBtn = document.getElementById('stopSpeech');
+        const processTextBtn = document.getElementById('processText');
+        const statusDiv = document.getElementById('status');
+        const icdResultsDiv = document.getElementById('icdResults');
+        const gebuehResultsDiv = document.getElementById('gebuehResults');
+        const icdControls = document.getElementById('icdControls');
+        const gebuehControls = document.getElementById('gebuehControls');
+        const resultsDiv = document.getElementById('results');
+
+        let recognition;
+
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'de-DE';
+
+            recognition.onstart = () => {
+                statusDiv.innerText = "🎤 Mikrofon ist AN. Bitte sprechen Sie jetzt...";
+                statusDiv.style.color = "green";
+            };
+
+            recognition.onresult = (event) => {
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        const transcript = event.results[i][0].transcript;
+                        patientText.value += (patientText.value ? ' ' : '') + transcript;
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+                statusDiv.innerText = "Höre zu... " + interimTranscript;
+            };
+
+            recognition.onerror = (event) => {
+                if (event.error === 'not-allowed') {
+                    statusDiv.innerText = "❌ Fehler: Mikrofon-Zugriff wurde blockiert. Bitte oben links auf das Schloss-Symbol klicken und Mikrofon erlauben.";
+                } else {
+                    statusDiv.innerText = "❌ Fehler bei der Spracherkennung: " + event.error;
+                }
+                statusDiv.style.color = "red";
+            };
+
+            recognition.onend = () => {
+                statusDiv.innerText = "Spracherkennung beendet.";
+                statusDiv.style.color = "blue";
+            };
+        } else {
+            startSpeechBtn.disabled = true;
+            statusDiv.innerText = "Web Speech API wird von diesem Browser nicht unterstützt.";
+        }
+
+        startSpeechBtn.onclick = () => {
+            recognition.start();
+            statusDiv.innerText = "Spracherkennung gestartet...";
+        };
+
+        stopSpeechBtn.onclick = () => {
+            recognition.stop();
+        };
+
+        processTextBtn.onclick = async () => {
+            const text = patientText.value;
+            statusDiv.innerText = "🔍 KI analysiert den Text...";
+            icdResultsDiv.innerHTML = "";
+            gebuehResultsDiv.innerHTML = "";
+            icdControls.style.display = "none";
+            gebuehControls.style.display = "none";
+            resultsDiv.style.display = "none";
+            
+            try {
+                // Sende Text an das Backend für kombinierte Analyse
+                const response = await fetch('/api/patient/entry', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text })
+                });
+                
+                if (!response.ok) throw new Error("Analyse fehlgeschlagen");
+                
+                const data = await response.json();
+                const insuranceType = data.insuranceType || "Unbekannt";
+                const icdData = data.icd10Codes || [];
+                const gebuehData = data.gebuehProposals || [];
+                
+                // 1. Versicherungstyp anzeigen
+                statusDiv.innerText = `Versicherungstyp erkannt: ${insuranceType}`;
+                statusDiv.style.color = "green";
+                resultsDiv.style.display = "block";
+
+                // 2. ICD-10 Ergebnisse anzeigen
+                icdResultsDiv.innerHTML = "";
+                if (icdData.length === 0) {
+                    icdResultsDiv.innerHTML += "<p>Keine Diagnosen gefunden.</p>";
+                } else {
+                    icdControls.style.display = "block";
+                    icdData.forEach(item => {
+                        const row = document.createElement('div');
+                        row.className = "icd-row";
+                        row.style.marginBottom = "10px";
+                        row.style.padding = "8px";
+                        row.style.backgroundColor = "#f9f9f9";
+                        row.style.borderLeft = "4px solid #007bff";
+                        row.style.display = "flex";
+                        row.style.justifyContent = "space-between";
+                        row.style.alignItems = "center";
+                        
+                        row.innerHTML = `
+                            <div style="flex: 1; padding-right: 10px;">
+                                <span style="font-weight:bold; color:#007bff;">${item.code}</span> - 
+                                <span class="icd-desc">${item.description}</span>
+                            </div>
+                            <button style="cursor:pointer; color: red; border: 1px solid red; background: white; border-radius: 4px; padding: 4px 8px;" onclick="removeElement(this)">🗑️ Löschen</button>
+                        `;
+                        icdResultsDiv.appendChild(row);
+                    });
+                }
+
+                // 3. GebüH Ergebnisse anzeigen
+                gebuehResultsDiv.innerHTML = "";
+                if (gebuehData.length === 0) {
+                    gebuehResultsDiv.innerHTML += "<p>Keine Gebührenvorschläge gefunden.</p>";
+                } else {
+                    gebuehControls.style.display = "block";
+                    const table = document.createElement('table');
+                    table.id = "gebuehTable";
+                    table.style.width = "100%";
+                    table.style.borderCollapse = "collapse";
+                    table.innerHTML = `
+                        <thead>
+                            <tr style="background-color: #eee; text-align: left;">
+                                <th style="padding: 8px; border: 1px solid #ddd;">Nummer</th>
+                                <th style="padding: 8px; border: 1px solid #ddd;">Bezeichnung</th>
+                                <th style="padding: 8px; border: 1px solid #ddd;">Preis</th>
+                                <th style="padding: 8px; border: 1px solid #ddd;">Aktion</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    `;
+                    const tbody = table.querySelector('tbody');
+                    gebuehData.forEach(item => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td style="padding: 8px; border: 1px solid #ddd;">${item.code}</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">${item.description}</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; text-align: right;">${item.price.toFixed(2)} €</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">
+                                <button style="cursor:pointer; color: red; border: 1px solid red; background: white; border-radius: 4px; padding: 2px 6px;" onclick="removeRow(this)">🗑️ Löschen</button>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                    gebuehResultsDiv.appendChild(table);
+                }
+                
+            } catch (error) {
+                statusDiv.innerText = "Fehler: " + error.message;
+                statusDiv.style.color = "red";
+            }
+        };
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Kopiert: " + text);
+            });
+        }
+
+        function removeRow(btn) {
+            const row = btn.closest('tr');
+            row.remove();
+            if (document.querySelectorAll('#gebuehTable tbody tr').length === 0) {
+                gebuehControls.style.display = "none";
+                checkAllEmpty();
+            }
+        }
+
+        function checkAllEmpty() {
+            const icdRows = icdResultsDiv.querySelectorAll('.icd-row');
+            const gebuehRows = document.querySelectorAll('#gebuehTable tbody tr');
+            if (icdRows.length === 0 && gebuehRows.length === 0) {
+                resultsDiv.style.display = "none";
+            }
+        }
+
+        function copyKartei() {
+            const text = patientText.value;
+            if (text) {
+                copyToClipboard(text);
+            } else {
+                alert("Keine Notizen zum Kopieren vorhanden.");
+            }
+        }
+
+        function removeElement(btn) {
+            btn.parentElement.remove();
+            if (icdResultsDiv.querySelectorAll('.icd-row').length === 0) {
+                icdControls.style.display = "none";
+                checkAllEmpty();
+            }
+        }
+
+        function copyAllGebueh() {
+            const tbody = document.querySelector('#gebuehTable tbody');
+            if (!tbody) return "";
+            const rows = tbody.querySelectorAll('tr');
+            let text = "";
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                const code = cells[0].innerText;
+                const desc = cells[1].innerText;
+                const price = cells[2].innerText;
+                text += `${code}\t${desc}\t${price}\n`;
+            });
+            return text.trim();
+        }
+
+        function copyEverything() {
+            let fullText = "";
+            
+            // ICD-10 Teil
+            const icdRows = icdResultsDiv.querySelectorAll('.icd-row');
+            if (icdRows.length > 0) {
+                fullText += "ICD-10 Diagnosen:\n";
+                icdRows.forEach(row => {
+                    const code = row.querySelector('span').innerText;
+                    const desc = row.querySelector('.icd-desc').innerText;
+                    fullText += `${code} - ${desc}\n`;
+                });
+                fullText += "\n";
+            }
+            
+            // GebüH Teil
+            const gebuehText = copyAllGebueh();
+            if (gebuehText) {
+                fullText += "GebüH Leistungen:\n";
+                fullText += gebuehText;
+            }
+            
+            if (fullText) {
+                copyToClipboard(fullText.trim());
+            } else {
+                alert("Nichts zum Kopieren vorhanden.");
+            }
+        }
+        
+        function wrapperCopyAllICD() {
+            const rows = icdResultsDiv.querySelectorAll('.icd-row');
+            let text = "";
+            rows.forEach(row => {
+                const code = row.querySelector('span').innerText;
+                const desc = row.querySelector('.icd-desc').innerText;
+                text += `${code} - ${desc}\n`;
+            });
+            if (text) {
+                copyToClipboard(text.trim());
+            }
+        }
+        
+        function wrapperCopyAllGebueh() {
+            const text = copyAllGebueh();
+            if (text) {
+                copyToClipboard(text);
+            }
+        }
+
+        // Überschreibe die alten Funktionen mit den neuen Wrappern in den globalen Scope
+        window.copyAllICD = wrapperCopyAllICD;
+        window.copyAllGebueh = wrapperCopyAllGebueh;
+    </script>
+</body>
+</html>

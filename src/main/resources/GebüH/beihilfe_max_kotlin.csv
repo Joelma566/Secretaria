@@ -1,0 +1,62 @@
+Ziffer;Kurztext;Betrag
+1;Eingehende Untersuchung;10
+2;Vollständiges Krankenexamen;18
+2a;Homöopathische Erstanamnese;40
+2b;Homöopathische Repertorisation;20
+3;Kurze Auskunft / Wiederholung;6
+4;Eingehende Beratung (15 Min);12
+5;Beratung + kleine Untersuchung;10
+6;Zuschlag außerhalb Sprechzeit;10
+7;Zuschlag Nacht;12
+8;Zuschlag Sonn-/Feiertag;12
+10.1;Wegegeld kurz;6
+10.2;Wegegeld lang;8
+12.14;Laborchemie;6
+12.15;Photometrie/Kristallographie;5
+13.1;Spezielle Untersuchung;10
+14.1;Augenvorderabschnitt;8
+14.2;Augenhintergrund;8
+14.3;Grundumsatz;12
+14.4;Atemgas-Analyse;14
+14.5;Lungenfunktion;14
+14.6;EKG erweitert;18
+14.7;EKG normal;14
+14.8;Gefäßuntersuchung;10
+14.9;Kreislauftests;10
+15.1;Diagnostisches Foto;5
+15.2;Vergrößertes Foto/Farbe;6
+16.1;Elektro-Neuraltest;10
+16.2;Segmentdiagnostik;10
+16.3;Bioelektrische Funktionsdiagnose;10
+16.4;Hautwiderstand;8
+17.1;Neurologische Untersuchung;12
+18.1;Magnetbehandlung;10
+18.2;Magnettherapie intensiv;12
+19.1;Psychotherapie ca. 30 Min;25
+19.2;Psychotherapie 50–90 Min;35
+19.3;Psychodiagnostischer Befund;10
+19.4;Psychotherapeutisches Gutachten (Seite);10
+19.5;Exploration;18
+19.6;Psychologische Testung;18
+19.7;Sprech / Stimmtherapie;14
+19.8;Hypnose;30
+20;Therapeutische Sitzung;20
+21;Injektion i.m./s.c.;10
+22;Injektion i.v.;12
+23;Infusion je 30 Min;25
+24;Akupunktur Erst;30
+25;Akupunktur Folge;25
+26;Manuelle Therapie kurz;26
+27;Manuelle Therapie groß;35
+28;Neuraltherapie Infiltration;22
+29;Neuraltherapie Segment;26
+30;Triggerpunkt / Myofaszial;22
+31;Schröpfen;18
+32;Baunscheidt;22
+33;Moxibustion;18
+34;Elektrotherapie;14
+35;Ultraschalltherapie;18
+36;Wärmetherapie;14
+37;Kältetherapie;12
+38;Taping / Verbände;14
+39;Ernährungsberatung;26

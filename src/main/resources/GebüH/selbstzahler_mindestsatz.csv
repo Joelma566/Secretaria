@@ -1,0 +1,126 @@
+nummer,beschreibung,preis
+1,Eingehende Untersuchung,15.0
+2,Ganzkörper-Krankenexamen,25.0
+2a,Homöopathische Erstanamnese,45.0
+2b,Homöopathische Repertorisation,25.0
+3,Kurze Auskunft / Wiederholungsrezept,5.0
+4,Beratung mind. 15 Min,12.0
+5,Kurze Beratung + kleine Untersuchung,10.0
+6,Zuschlag außerhalb Sprechzeit,10.0
+7,Zuschlag Nacht,12.0
+8,Zuschlag Sonn-/Feiertag,12.0
+10.1,Wegegeld kurz,5.0
+10.2,Wegegeld lang,8.0
+12.14,Laborchemie,5.0
+12.15,Photometrie / Kristallographie,5.0
+13.1,Apparative Diagnostik,8.0
+14.1,Augenvorderabschnitt,8.0
+14.2,Augenhintergrund,8.0
+14.3,Grundumsatz,10.0
+14.4,Atemgas-Analyse,12.0
+14.5,Lungenfunktion,12.0
+14.6,EKG erweitert,20.0
+14.7,EKG einfach,15.0
+14.8,Gefäßtest,8.0
+14.9,Kreislauftest,8.0
+15.1,Diagnostisches Foto,3.0
+15.2,Foto/Vergrößerung,5.0
+16.1,Elektro-Neuraldiagnostik,12.0
+16.2,Segmentdiagnostik,12.0
+16.3,Bioelektrische Funktionsdiagnose,12.0
+16.4,Hautwiderstand,7.0
+17.1,Neurologischer Status,12.0
+18.1,Magnetbehandlung,8.0
+18.2,Magnettherapie intensiv,15.0
+19.1,Psychotherapie 30 Min,20.0
+19.2,Psychotherapie 50–90 Min,30.0
+19.3,Psychodiagnostischer Befund,5.0
+19.4,Psychologisches Gutachten (Seite),5.0
+19.5,Exploration,15.0
+19.6,Testdiagnostik,20.0
+19.7,Sprech-/Stimmtherapie,15.0
+19.8,Hypnose,30.0
+20,Therapeutische Sitzung 15–20 Min,15.0
+21,Injektion i.m./s.c.,5.0
+22,Injektion i.v.,6.0
+23,Infusion 30 Min,20.0
+24,Akupunktur Erstbehandlung,25.0
+25,Akupunktur Folgebehandlung,20.0
+26,Manuelle Therapie kurz,20.0
+27,Manuelle Therapie ausgedehnt,28.0
+28,Neuraltherapie,15.0
+29,Neuraltherapie Segment,18.0
+30,Triggerpunkttherapie,15.0
+31,Schröpfen,12.0
+32,Baunscheidtieren,15.0
+33,Moxibustion,10.0
+34,Elektrotherapie,10.0
+35,Ultraschalltherapie,12.0
+36,Wärmetherapie/Fango,10.0
+37,Kältetherapie,8.0
+38,Taping / Verbandanlage,8.0
+39,Ernährungsberatung 30 Min,20.0
+40,Mikronährstoffberatung 30 Min,20.0
+41,Osteopathie craniosacral,35.0
+42,Osteopathie viszeral,35.0
+43,Osteopathie parietal,28.0
+44,Myofasziale Tiefentherapie,25.0
+45,FDM / Schmerzpunkt,25.0
+46,Triggerpunkt intensiv,28.0
+47,CMD-Kiefertherapie,28.0
+48,Atlastherapie,35.0
+49,ISG-/Beckenregulation,25.0
+50,Skoliose-spezifische Therapie,35.0
+51,Bioresonanz Grundbehandlung,30.0
+52,Bioresonanz Folge,25.0
+53,Frequenz-/Mikrostromtherapie,12.0
+54,Digitale Regulationsdiagnostik,15.0
+55,Energetische Wirbelsäulenbehandlung,20.0
+56,Meridian-/Chakra-Balance,15.0
+56.1,Meridiandiagnostik,12.0
+56.2,Meridiantherapie,15.0
+56.3,Neurofeedback,30.0
+56.4,Darmflora-Beratung,20.0
+57,(reserviert),0.0
+58,(reserviert),0.0
+59,(reserviert),0.0
+60,(reserviert),0.0
+61,Vitamin-C-Hochdosis-Infusion,30.0
+62,Komplexinfusion >30 Min,30.0
+63,Infusion >60 Min,35.0
+64,Ozon-Teilbegasung,15.0
+65,Ozon-Großbehandlung,35.0
+66,UVB-Blutbestrahlung,45.0
+67,Neuraltherapie großflächig,20.0
+68,Prokain-Baseninfusion,30.0
+69,Schmerzpunkt-Infusion,20.0
+70,Aufbauinfusion,25.0
+71,Phyto-Komplexbehandlung,12.0
+72,Mikronährstofftherapie,15.0
+73,Ausleitung/Entgiftung,18.0
+74,Colon-Hydro-Therapie,35.0
+75,Leberwickel / Anleitung,10.0
+76,Schwermetall-Diagnostik,12.0
+77,Schwermetall-Ausleitung,35.0
+78,Allergiebehandlung,15.0
+79,Immuncoaching,18.0
+80,Ernährungstherapie 60 Min,35.0
+81,Coaching 30–45 Min,18.0
+82,Systemisches Coaching 60 Min,28.0
+83,Traumatherapie / analog EMDR,30.0
+84,Atem-/Körpertherapie,12.0
+85,HRV-/Stressregulation,15.0
+86,Entspannungsverfahren,10.0
+87,Mentaltraining 60 Min,25.0
+88,Hypnose intensiv 90 Min,45.0
+89,Paar-/Beziehungstherapie,30.0
+90,Familienaufstellung Einzel,28.0
+91,Laborinterpretation umfangreich,12.0
+92,Mikrobiom-Analyse + Maßnahmenplan,15.0
+93,Immunanalyse + Maßnahmen,18.0
+94,Umweltmedizinische Beratung,15.0
+95,Orthomolekulare Intensivtherapie,20.0
+96,Akupressur / Shiatsu,18.0
+97,Thai-Yoga-Therapie,20.0
+98,Klang-/Schwingungstherapie,12.0
+99,Ganzheitliches Gesundheitscoaching,28.0
