@@ -26,8 +26,9 @@ fun main() {
     println("Initialisiere Gebührenkatalog...")
     val gebuehCatalog = GebuehCatalog()
     
-    println("Starte Ktor Server auf Port 8080...")
-    embeddedServer(Netty, port = 8080, host = "0.0.0.0") {
+    val port = System.getenv("PORT")?.toInt() ?: 8084
+    println("Starte Ktor Server auf Port $port...")
+    embeddedServer(Netty, port = port, host = "0.0.0.0") {
         println("Ktor Modul wird geladen...")
         module(icdService, gebuehCatalog)
     }.start(wait = true)
@@ -44,6 +45,10 @@ fun Application.module(icdService: MedicalAIService, gebuehCatalog: GebuehCatalo
     routing {
         staticResources("/", "static", index = "index.html")
         
+        get("/api/version") {
+            call.respond(mapOf("version" to "1.0.0"))
+        }
+
         route("/api") {
             post("/patient/entry") {
                 try {

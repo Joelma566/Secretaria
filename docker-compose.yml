@@ -1,0 +1,10 @@
+services:
+  sekrtaria:
+    build: .
+    image: sekrtaria:${APP_VERSION:-1.0.0}
+    ports:
+      - "8084:8084"
+    environment:
+      - PORT=8084
+      - OPEN_AI_CHATGPT_KEY=${OPENAI_API_KEY}
+    restart: unless-stopped

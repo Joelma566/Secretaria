@@ -19,7 +19,10 @@
 </head>
 <body>
     <div class="container">
-        <h1>Medical AI Assistent</h1>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <h1>Medical AI Assistent - Sekrtaria</h1>
+            <span id="versionTag" style="color: #888; font-size: 0.8em;">v1.0.0</span>
+        </div>
         
         <!-- Bereich 1: Patientenkartei -->
         <div class="section" id="karteiSection">
@@ -79,6 +82,18 @@
         const icdControls = document.getElementById('icdControls');
         const gebuehControls = document.getElementById('gebuehControls');
         const resultsDiv = document.getElementById('results');
+        const versionTag = document.getElementById('versionTag');
+
+        async function fetchVersion() {
+            try {
+                const response = await fetch('/api/version');
+                const data = await response.json();
+                versionTag.innerText = 'v' + data.version;
+            } catch (e) {
+                console.error("Fehler beim Laden der Version", e);
+            }
+        }
+        fetchVersion();
 
         let recognition;
 

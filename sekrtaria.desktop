@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Sekrtaria Medical AI
+Comment=Medical AI Assistent für Patientenkartei und Gebühren
+Exec=/home/joelma/IdeaProjects/Sekrtaria/sekretaerin.sh
+Icon=/home/joelma/IdeaProjects/Sekrtaria/icon.svg
+Terminal=true
+Type=Application
+Categories=Office;MedicalSoftware;
+Keywords=Medical;AI;Assistent;
